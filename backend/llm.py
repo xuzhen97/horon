@@ -234,7 +234,8 @@ def ask_jev(state: str, questions: dict[str, Any], timeout: float) -> dict[str, 
     payload: dict[str, Any] = {"model": endpoint.model, "state": state, "questions": questions}
     if endpoint.is_openrouter:
         payload["provider"] = dict(ZERO_RETENTION)
-    reply = _post_json(f"{endpoint.base_url}/decisions", payload, endpoint.api_key, timeout)
+    url = endpoint.base_url if endpoint.base_url.endswith(("/decisions", "/systemone")) else f"{endpoint.base_url}/decisions"
+    reply = _post_json(url, payload, endpoint.api_key, timeout)
     record_usage("decision", endpoint.model, reply.get("usage"))
     return reply["answers"]
 
