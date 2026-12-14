@@ -1,0 +1,20 @@
+[Unit]
+Description=Horon Remote Memory Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=horon
+Group=horon
+WorkingDirectory=/opt/horon
+EnvironmentFile=/opt/horon/.env
+# SQLite 写入必须保持单 worker，避免多进程写锁竞争
+ExecStart=/opt/horon/.venv/bin/python -m uvicorn backend.remote_server:app --host 127.0.0.1 --port 8710 --workers 1
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

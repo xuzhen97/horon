@@ -11,6 +11,7 @@ _snapshots/
 experiments/
 memory_archives/
 scratch/
+.venv/
 memory_migration_ledger.json
 # Agents & Skills whitelist
 .agents/*
